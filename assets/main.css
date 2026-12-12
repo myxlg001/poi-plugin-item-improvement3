@@ -1,0 +1,902 @@
+#item-improvement {
+  height: 100%;
+  /* 作为「更新数据」按钮绝对定位的基准：按钮要贴窗口右缘，
+     不能被 bootstrap container（1170px 居中）限制住，同时不影响星期标签原位。 */
+  position: relative;
+}
+#item-improvement .flex-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+#item-improvement .full-height {
+  height: 100%;
+}
+#item-improvement .main-nav {
+  flex-wrap: nowrap;
+  display: flex;
+  flex-direction: row;
+  white-space: nowrap;
+  /* 窄窗兜底：放不下的标签整块裁掉，绝不允许压到右侧按钮上 */
+  overflow: hidden;
+  min-width: 0;
+}
+/* 标签整块不收缩（文字不被压扁）；超出 nav 的部分由 overflow 隐藏 */
+#item-improvement .main-nav > li {
+  flex: 0 0 auto;
+}
+/* 窄窗按优先级隐藏前置星期标签，保留「全部装备 / 星级争霸 / 开发公式」和右侧按钮。
+   宽窗（>=1200）全部标签原样显示，位置不变。 */
+@media (max-width: 1199px) {
+  #item-improvement .main-nav > li:nth-child(-n+2) { display: none; }
+}
+@media (max-width: 991px) {
+  #item-improvement .main-nav > li:nth-child(-n+4) { display: none; }
+}
+@media (max-width: 767px) {
+  #item-improvement .main-nav > li:nth-child(-n+6) { display: none; }
+}
+/* 极窄窗：再藏掉「星期六」，只留三个功能页签，给绝对定位按钮留足空间 */
+@media (max-width: 519px) {
+  #item-improvement .main-nav > li:nth-child(-n+7) { display: none; }
+}
+#item-improvement .form-group {
+  margin-bottom: 0px;
+}
+#item-improvement .vertical-center {
+  display: flex;
+  align-items: center;
+}
+/* 顶栏 Grid 用 fluid 铺满窗口，让「更新数据」按钮能跟过滤栏搜索框（全宽减30px）对齐。
+   但 fluid 会把星期标签挪到窗口最左（15px padding），而原来它在 bootstrap .container
+   （max-width 1170 居中）里。用与 container 左缩进等量的 margin-left 把星期标签拉回原位：
+   container 左缩进 = (父宽 - 容器宽)/2；父=窗口宽 W，toolbar 内容宽 = W-30（fluid padding 15*2），
+   故 margin-left = (W-30 - (容器宽-30))/2 = (W - 容器宽)/2，工具比例即 calc((100% - (容器宽-30))/2)。 */
+/* 星期标签拉回原 container 位置：必须用 position:relative + left（视觉位移，不占 flex 空间），
+   不能用 margin-left —— flex 容器里的 margin 会吃掉剩余空间，令按钮的 margin-left:auto 失效，
+   按钮就会停在最后一个页签后面（用户反复反馈的「贴不过去」根因）。 */
+@media (min-width: 1200px) {
+  #item-improvement .improvement-toolbar .main-nav { position: relative; left: calc((100% - 1140px) / 2); }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #item-improvement .improvement-toolbar .main-nav { position: relative; left: calc((100% - 940px) / 2); }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  #item-improvement .improvement-toolbar .main-nav { position: relative; left: calc((100% - 720px) / 2); }
+}
+#item-improvement .divider {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+#item-improvement .divider h5{
+  font-size: 120%;
+}
+
+#item-improvement .divider hr {
+  margin-bottom: 15.5px;
+}
+
+#item-improvement ::-webkit-scrollbar {
+  width: 10px;
+}
+#item-improvement ::-webkit-scrollbar-track {
+  border-radius: 1px;
+  -webkit-border-radius: 1px;
+}
+#item-improvement ::-webkit-scrollbar-thumb {
+  border-radius: 1px;
+  -webkit-border-radius: 1px;
+  background-color: #3d3d3d;
+}
+#item-improvement #main-table tbody td {
+ vertical-align: middle;
+ line-height: 36px;
+ height: 36px;
+ padding: 1px 5px;
+}
+#item-improvement .item-table-name {
+  padding-left: 10px;
+}
+#item-improvement .center {
+  text-align: center;
+}
+#item-improvement .checkbox {
+  position: absolute;
+  margin: 0px 10px;
+}
+#item-improvement .new-checkbox {
+  position: absolute;
+  margin: 0px -15px;
+}
+#item-improvement .checkbox > input {
+  top: 0px !important;
+  bottom: 0px !important;
+}
+#item-improvement .useitem.png {
+  width: 2.2em;
+  height: 2.2em;
+  margin: 0.5em;
+}
+
+/* 改修特定★追加素材（新型兵装資材/緊急修理資材/戦闘糧食等）：跟在消费装备后面 */
+#item-improvement .imp3-add-material {
+  white-space: nowrap;
+  line-height: 2.2em;
+}
+#item-improvement .imp3-add-star {
+  color: #e8c35a;
+  font-weight: 600;
+  margin-right: 4px;
+}
+#item-improvement .imp3-add-material .useitem.png,
+#item-improvement .imp3-add-material .equip-icon {
+  width: 1.8em;
+  height: 1.8em;
+  margin: 0 3px;
+  vertical-align: middle;
+}
+
+#item-improvement .cell-left{
+  text-align: left;
+}
+
+#item-improvement .cell-right span{
+  display: block;
+  min-width: 6em;
+  float: left;
+}
+
+#item-improvement .cell-right i{
+  font-style: normal;
+}
+
+#item-improvement .cell-header{
+  text-align: center;
+  font-size: 110%;
+  border-top: 1px solid;
+}
+
+#item-improvement .cell-center{
+  text-align: center;
+}
+
+#item-improvement .cell-center span{
+  min-width: 4em;
+  display: inline-block;
+}
+
+/* 折叠只由表头触发：手型光标也只落在表头，展开区内的表格/控件保持默认 */
+#item-improvement .expandable .imp3-item-header:hover {
+  cursor: pointer;
+}
+
+#item-improvement .detail-td {
+  height: 0 !important;
+  padding: 0 !important;
+}
+
+#item-improvement .detail-table {
+  margin: 0;
+}
+
+#item-improvement th, td {
+  vertical-align: middle !important;
+}
+
+#item-improvement .hisho-col{
+  display: block;
+  line-height: 95%;
+  margin: 1.5em auto 1.5em auto;
+}
+
+#item-improvement .available-days {
+  font-size: 80%;
+  font-style: italic;
+}
+
+#item-improvement img {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+#item-improvement img.svg {
+  padding: 5px;
+}
+
+#item-improvement #starcraft-root .eqcat-collapse-toggle {
+  width: 1em;
+}
+
+#item-improvement #starcraft-root .star-text {
+  color: #45a9a5;
+}
+
+#item-improvement .item-simple-info {
+  display: flex;
+  align-items: center;
+}
+
+#item-improvement .item-simple-info .item-hisho {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* 装备改修3：布局学改修2 —— 用 absolute + 百分比把持有/计划锚定到固定横向位置，
+   随窗口宽度按比例伸缩：既各行对齐，又不把右边列锁死成固定 px。
+   仅作用于 .imp3-row，不污染改修2 与其它面板的 .item-simple-info。 */
+#item-improvement .item-simple-info.imp3-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+#item-improvement .item-simple-info.imp3-row > .item-name {
+  flex: 0 1 auto;
+  max-width: 28%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 持有星级：absolute 锚定到行宽 32%，各行左边缘一致，窗口缩放时按比例移动。 */
+#item-improvement .item-simple-info.imp3-row .imp3-holding-cell {
+  position: absolute;
+  left: 32%;
+  width: 24%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  overflow: hidden;
+}
+#item-improvement .item-simple-info.imp3-row .imp3-holding {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  overflow: hidden;
+}
+/* 与装备信息插件 LevelSlot/CountSlot 一致：蓝色★N + 白色×N，熟练度作灰色前缀。 */
+#item-improvement .imp3-lv-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+#item-improvement .imp3-lv-slot {
+  color: #4a9de0;
+  font-weight: 600;
+}
+#item-improvement .imp3-count-slot {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+#item-improvement .imp3-no-holding {
+  color: var(--poi-text-color-muted, #8a9aa5);
+}
+/* 改修计划：absolute 锚定到行宽 62%，与持有区分离，绝不重叠；随窗口按比例伸缩。 */
+#item-improvement .item-simple-info.imp3-row .item-plan {
+  display: flex;
+  position: absolute;
+  left: 62%;
+  width: 16%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0;
+  pointer-events: none;
+}
+#item-improvement .item-simple-info.imp3-row .item-plan > * {
+  display: flex;
+  margin: 0;
+}
+#item-improvement .item-simple-info.imp3-row .item-plan .star-text {
+  justify-content: flex-end;
+  color: #45a9a5;
+}
+#item-improvement .item-simple-info.imp3-row .item-plan .text-divider {
+  margin: 0 0.25em;
+}
+/* 秘书舰：与改修2 一致 margin-left:auto 贴最右，窗口缩放时始终跟随右边缘。 */
+#item-improvement .item-simple-info.imp3-row .item-hisho {
+  margin-left: auto;
+  margin-right: 0;
+  text-align: right;
+  max-width: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#item-improvement .item-simple-info.imp3-row .imp3-equip-icon-wrap {
+  display: inline-flex;
+  flex: 0 0 auto;
+  cursor: help;
+}
+#item-improvement .imp3-equip-tip {
+  max-width: 320px;
+  font-size: 12px;
+  line-height: 1.5;
+  z-index: 1060;
+}
+/* 素材名 hover 的开发公式提示：资源用 poi 原生 MaterialIcon，图标+数字横排 */
+#item-improvement .imp3-dev-name {
+  cursor: help;
+}
+.imp3-dev-tip {
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 1.5;
+  z-index: 1060;
+}
+.imp3-dev-tip .imp3-dev-tip-row + .imp3-dev-tip-row {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.imp3-dev-tip .imp3-dev-tip-cond {
+  color: #9ad7f5;
+  word-break: break-all;
+}
+.imp3-dev-tip .imp3-dev-tip-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.imp3-dev-tip .imp3-dev-tip-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  /* 资源用量数字加粗，图标缩小后仍清晰可读 */
+  font-weight: 600;
+}
+.imp3-dev-tip .imp3-dev-tip-icon {
+  width: 14px;
+  height: 14px;
+}
+.imp3-dev-tip .imp3-dev-tip-rate {
+  color: #e6e6e6;
+  /* 出货率/失败率独占一行，不与铝(第4种资源)用量挤在同一行。
+     flex-basis:100% 单独不够：默认 flex-shrink:1 会把它压缩塞进铝的剩余空间，
+     必须 flex-shrink:0 + width:100% 才真正换行。 */
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 2px;
+}
+
+#item-improvement .list-group {
+  margin-bottom: 5px;
+}
+
+#item-improvement .list-group-item {
+  padding: 5px;
+  border-radius: 0;
+}
+
+#item-improvement .list-container {
+  height: calc(100% - 45px);
+  overflow-y: scroll;
+  margin: 0 15px;
+  flex: 1;
+  width: calc(100% - 30px);
+}
+
+.improvement-route-table + .improvement-route-table {
+  margin-top: 8px;
+}
+
+#item-improvement .improvement-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* 更新数据按钮的 absolute 基准是根节点 #item-improvement（全宽），不是本容器：
+     .vertical-center 的 flex 会把 Col/toolbar 压到半窗，JSX 里已内联 static 防抢基准。 */
+}
+
+#item-improvement .improvement-toolbar .main-nav {
+  /* 关键：Nav 不能 flex:1 —— 否则吃光剩余空间，按钮的 margin-left:auto 无空间可用，
+     会停在最后一个页签后面（这正是搜索栏能贴右、更新按钮不能的唯一差别）。 */
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* 改修3：手动更新数据按钮 —— 与下方搜索框用完全相同的贴右机制：
+   父容器 flex + 本元素 margin-left:auto（前提是 Nav 不 flex:1 抢空间）。
+   toolbar 占满 fluid 内容区（右缘=窗口-15），搜索框右缘=窗口-30（filter-bar margin15），
+   故 margin-right:30px 才与搜索框右缘精确对齐。 */
+/* 定位已内联进 JSX（item-info-area.js），绕开可能被 Electron 缓存的动态 <link> 样式表。
+   位置由内联 position:absolute;right:15px 决定，此处只留视觉样式。 */
+#item-improvement .imp3-refresh-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#item-improvement .imp3-refresh-btn {
+  min-height: 30px;
+  padding: 2px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+  background: rgba(128, 128, 128, 0.15);
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 3px;
+  transition: background-color .12s ease, border-color .12s ease;
+  white-space: nowrap;
+}
+#item-improvement .imp3-refresh-btn:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.28);
+  border-color: rgba(128, 128, 128, 0.7);
+}
+#item-improvement .imp3-refresh-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+#item-improvement .imp3-refresh-note {
+  font-size: 11px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* ===== 装备改修3：素材开发公式角标 + 独立查询页 ===== */
+/* 改修3：可开发装备只把装备名染成金色（无图标下划线、无「开发」字样），hover 名字仍看公式 */
+#item-improvement .imp3-dev-name {
+  color: #ffd54a;
+  font-weight: 600;
+  cursor: help;
+}
+#item-improvement .imp3-dev-area {
+  padding: 8px 4px;
+}
+#item-improvement .imp3-dev-toolbar {
+  margin-bottom: 8px;
+}
+#item-improvement .imp3-dev-search {
+  max-width: 640px;
+}
+#item-improvement .imp3-dev-cols {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+/* 可开发装备：学「装备开发计算器」内置网页的分组胶囊按钮布局 */
+#item-improvement .imp3-dev-list {
+  width: 400px;
+  max-height: 520px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 0 0 auto;
+  border: 1px solid rgba(128,128,128,.3);
+  border-radius: var(--radius, 4px);
+  padding: 10px;
+  background-color: var(--c-surface, rgba(128,128,128,.06));
+}
+#item-improvement .imp3-dev-hint {
+  font-size: 11px;
+  opacity: .75;
+  margin-bottom: 8px;
+}
+/* 每组一行 flex-wrap，组间虚线分隔（同计算器 .equipment-group） */
+#item-improvement .imp3-dev-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed rgba(128,128,128,.35);
+}
+#item-improvement .imp3-dev-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+/* 可开发装备按钮：长方形（3px 圆角，与筛选栏一致），保留 hover/选中内描边特效；24px 图标 + 名称 + 持有角标 */
+#item-improvement .imp3-dev-item {
+  display: flex;
+  align-items: center;
+  padding: 3px 7px 3px 4px;
+  background-color: rgba(128,128,128,.13);
+  border: 1px solid rgba(128,128,128,.3);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  color: inherit;
+  max-width: 100%;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+#item-improvement .imp3-dev-item:hover {
+  background-color: rgba(128,128,128,.25);
+  border-color: rgba(128,128,128,.55);
+}
+#item-improvement .imp3-dev-item.active {
+  background-color: rgba(69,169,165,.25);
+  border-color: #45a9a5;
+  box-shadow: inset 0 0 0 1px #45a9a5;
+  font-weight: 600;
+}
+#item-improvement .imp3-dev-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+  flex: 0 0 auto;
+}
+#item-improvement .imp3-dev-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#item-improvement .imp3-dev-inv {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background-color: rgba(69,169,165,.22);
+  color: #45a9a5;
+  font-size: .72em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+#item-improvement .imp3-dev-inv[data-zero="true"] {
+  background-color: transparent;
+  color: rgba(128,128,128,.8);
+  border: 1px solid rgba(128,128,128,.3);
+  font-weight: 500;
+}
+#item-improvement .imp3-dev-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 520px;
+  overflow: auto;
+}
+#item-improvement .imp3-dev-detail h5 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+/* 表格：照搬「装备开发计算器」development-results 的完整样式（容器边框阴影 + 分隔线 + 表头底色 + 行 hover） */
+#item-improvement .imp3-dev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background-color: var(--c-surface, rgba(128,128,128,.06));
+  border: 1px solid var(--c-border, rgba(128,128,128,.3));
+  border-radius: var(--radius, 4px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.2));
+  overflow: hidden;
+}
+#item-improvement .imp3-dev-table th,
+#item-improvement .imp3-dev-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--c-border, rgba(128,128,128,.25));
+}
+#item-improvement .imp3-dev-table th + th,
+#item-improvement .imp3-dev-table td + td {
+  white-space: nowrap;
+}
+#item-improvement .imp3-dev-table td + td {
+  font-variant-numeric: tabular-nums;
+}
+#item-improvement .imp3-dev-table tbody tr:last-child td {
+  border-bottom: none;
+}
+#item-improvement .imp3-dev-table tbody tr:hover {
+  background-color: var(--c-surface-2, rgba(128,128,128,.12));
+}
+/* 排序表头：与别人 sortable 一致，激活列用强调色 */
+#item-improvement .imp3-dev-table th {
+  background-color: var(--c-surface-2, rgba(128,128,128,.12));
+  font-weight: 600;
+  color: var(--c-text-muted, rgba(200,200,200,.75));
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+#item-improvement .imp3-dev-table th:hover {
+  background-color: var(--c-surface-3, rgba(128,128,128,.2));
+  color: var(--c-text, inherit);
+}
+#item-improvement .imp3-dev-table th[aria-sort="ascending"],
+#item-improvement .imp3-dev-table th[aria-sort="descending"] {
+  color: var(--c-accent, #45a9a5);
+}
+/* 数据列左对齐（与表头一致，消除上下错位），等宽数字，总资源加粗 */
+#item-improvement .imp3-dev-table .imp3-dev-res {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#item-improvement .imp3-dev-table .imp3-dev-total {
+  font-weight: 600;
+}
+#item-improvement .imp3-dev-empty {
+  opacity: .7;
+  padding: 16px 4px;
+  font-size: 13px;
+}
+
+/* 装备改修3：开发公式资源列 */
+#item-improvement .imp3-dev-formula {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #d49b2b;
+}
+
+/* 装备改修3：装备类别过滤栏（移植装备信息插件，去掉锁定/可装备舰种） */
+#item-improvement .imp3-filter-bar {
+  /* 与下方 .list-container 的 margin:0 15px 对齐，避免筛选按钮组比列表左突出一截 */
+  margin: 0 15px;
+  padding: 4px 10px 6px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+  flex: 0 0 auto;
+}
+/* 过滤栏：DOM 与样式值照搬 poi-plugin-item-info 的 Filter Setting（Ke/qe/Je/Qe/Ze/it/at/ot/st） */
+#item-improvement .imp3-filter-bar {
+  flex: 0 0 auto;
+  max-height: 50%;
+  /* 左右 padding 15px + 上面 margin 15px = 30px，与 list-container(Grid padding15 + margin15) 左边缘完全对齐 */
+  padding: 0.5em 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+#item-improvement .imp3-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#item-improvement .imp3-filter-head-all {
+  display: inline-flex;
+}
+/* 改修列表搜索框：放在「全不选」右边，高度与筛选按钮一致 */
+#item-improvement .imp3-filter-search {
+  min-height: 34px;
+  height: 34px;
+  /* 搜索框加长：原 220px 过窄，中文装备名容易被截断 */
+  width: 360px;
+  max-width: 100%;
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-left: auto;
+  /* 右缘与「更新数据」按钮对齐：两者都缩进过滤栏的 15px(margin)+15px(padding)=30px。
+     不用负 margin——过滤栏 overflow:auto 会裁掉溢出部分，负 margin 在真实 DOM 里无效。 */
+  margin-right: 0;
+}
+/* 更新数据按钮固定在顶栏右侧：刷新提示过长时限宽省略，避免顶栏被撑出滚动条 */
+#item-improvement .imp3-refresh-wrap .imp3-refresh-note {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#item-improvement .imp3-filter-head button,
+#item-improvement .imp3-filter-cat,
+#item-improvement .imp3-filter-detail {
+  background: rgba(128, 128, 128, 0.15);
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  color: inherit;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  /* 药丸同款特效：颜色平滑过渡（未选中项 hover 变亮、选中项内描边，见下方规则） */
+  transition: background-color .12s ease, border-color .12s ease;
+}
+/* 药丸同款 hover 特效：未选中按钮变亮（避开已选中态，保留蓝图高亮） */
+#item-improvement .imp3-filter-head-all button:hover,
+#item-improvement .imp3-filter-cat:hover:not(.on):not(.partly),
+#item-improvement .imp3-filter-detail:hover:not(.on) {
+  background: rgba(128, 128, 128, 0.28);
+  border-color: rgba(128, 128, 128, 0.7);
+}
+#item-improvement .imp3-filter-head button {
+  min-height: 34px;
+  padding: 2px 10px;
+}
+#item-improvement .imp3-filter-toggle {
+  border: none;
+  font-weight: bold;
+  background: transparent;
+  padding-left: 0;
+  min-height: 34px;
+}
+#item-improvement .imp3-filter-head-all {
+  border-radius: 3px;
+  overflow: hidden;
+}
+#item-improvement .imp3-filter-head-all button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+#item-improvement .imp3-filter-head-all button:first-child {
+  border-radius: 3px 0 0 3px;
+  margin-left: 0;
+}
+#item-improvement .imp3-filter-head-all button:last-child {
+  border-radius: 0 3px 3px 0;
+}
+/* Ke：所有大类 group 在同一 flex-wrap 容器里横排、自动换行 */
+#item-improvement .imp3-filter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+#item-improvement .imp3-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+/* qe(ButtonGroup)：一个大类内部大类按钮 + detail 按钮平级横排，整体可 wrap，不超窗口 */
+#item-improvement .imp3-filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+#item-improvement .imp3-filter-group > button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+#item-improvement .imp3-filter-group > button:first-child {
+  border-radius: 3px 0 0 3px;
+  margin-left: 0;
+}
+#item-improvement .imp3-filter-group > button:last-child {
+  border-radius: 0 3px 3px 0;
+}
+/* Je(大类按钮)：min-height 34px、nowrap
+   用 inline-flex + 双向居中，与 detail 按钮同一套垂直基线。
+   否则普通 button 的文字受默认 line-height 影响会比 flex 按钮低约 1.5px，
+   同一 group 内「対潜 | ソナー」「陸上機 | 陸上攻撃機」看起来上下歪。 */
+#item-improvement .imp3-filter-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  max-width: 100%;
+  white-space: nowrap;
+  padding: 2px 10px;
+}
+/* 顶部 head 的「过滤设置/全选/全不选」同为普通 button，统一垂直基线 */
+#item-improvement .imp3-filter-head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Qe(detail 按钮)：flex + gap 4px + min-height 34px + 2px 8px 2px 4px */
+#item-improvement .imp3-filter-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 2px 8px 2px 4px;
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+/* Ze(图标)：24x24、border none */
+#item-improvement .imp3-filter-detail .slotitem-icon {
+  width: 24px;
+  height: 24px;
+  border: none;
+  flex: 0 0 auto;
+}
+/* $e(文字)：ellipsis */
+#item-improvement .imp3-filter-detail-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 12px;
+}
+/* 选中态：跟开发页药丸特效同一套（深青底 + 青色内描边 + 加粗），两处界面一致 */
+#item-improvement .imp3-filter-cat.on,
+#item-improvement .imp3-filter-detail.on {
+  background: rgba(69, 169, 165, 0.25);
+  border-color: #45a9a5;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px #45a9a5;
+  font-weight: 600;
+}
+/* part 选中（大类部分 detail 开）：淡青 + 淡内描边 */
+#item-improvement .imp3-filter-cat.partly {
+  background: rgba(69, 169, 165, 0.12);
+  border-color: rgba(69, 169, 165, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(69, 169, 165, 0.6);
+}
+/* st(右键提示) */
+#item-improvement .imp3-filter-hint {
+  font-size: 80%;
+  opacity: 0.7;
+}
+
+/* 进化装备名：左键跳转到该装备自己的改修页（有改修数据才渲染成链接） */
+#item-improvement .imp3-evo-link {
+  color: #4a9de0;
+  text-decoration: none;
+  cursor: pointer;
+}
+#item-improvement .imp3-evo-link:hover {
+  color: #6cb6f0;
+  text-decoration: none;
+}
+/* 跳转落点短暂高亮，方便确认跳到了哪一行 */
+#item-improvement .imp3-item-header.imp3-jump-target {
+  box-shadow: inset 0 0 0 2px #45a9a5;
+  background: rgba(69, 169, 165, 0.18);
+}
+
+/* 进化跳转提示：就地出现在被点击的源装备行表头下方，不用全局横幅/toast */
+#item-improvement .imp3-jump-feedback {
+  margin: 2px 10px 6px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+  border: 1px solid transparent;
+}
+#item-improvement .imp3-jump-feedback-warning {
+  color: #ffb74d;
+  background: rgba(255, 183, 77, 0.12);
+  border-color: rgba(255, 183, 77, 0.45);
+}
+#item-improvement .imp3-jump-feedback-success {
+  color: #7fd1c8;
+  background: rgba(69, 169, 165, 0.14);
+  border-color: rgba(69, 169, 165, 0.45);
+}
+/* 跳转落点高亮加强，让人一眼看到跳到了哪一行 */
+#item-improvement .imp3-item-header.imp3-jump-target {
+  box-shadow: inset 0 0 0 2px #4fc3f7, 0 0 8px rgba(79, 195, 247, 0.5);
+  background: rgba(79, 195, 247, 0.16);
+}
+
+/* 右键装备名回溯上一级改修：多分支时弹出的选择框 */
+#item-improvement .imp3-parent-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+}
+#item-improvement .imp3-parent-menu {
+  position: fixed;
+  z-index: 9001;
+  min-width: 220px;
+  max-width: 320px;
+  padding: 4px;
+  border: 1px solid rgba(120, 170, 210, 0.55);
+  border-radius: 4px;
+  background: #23303c;
+  color: #d7e3ee;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+}
+#item-improvement .imp3-parent-menu-title {
+  padding: 3px 8px 5px;
+  color: #8fc7ee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 3px;
+}
+#item-improvement .imp3-parent-menu-item {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+#item-improvement .imp3-parent-menu-item:hover {
+  background: rgba(79, 195, 247, 0.22);
+  color: #fff;
+}
+#item-improvement .imp3-item-name-backtrack {
+  cursor: context-menu;
+}

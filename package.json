@@ -1,0 +1,61 @@
+{
+  "name": "poi-plugin-item-improvement3",
+  "version": "1.0.0",
+  "description": "装备改修3：改修日程 + 持有改修星 + 素材开发公式（数据手动刷新，支持并列改修表与冻结路线对账）",
+  "main": "index.js",
+  "scripts": {},
+  "author": {
+    "name": "myxlg001",
+    "url": "https://github.com/myxlg001/poi-plugin-item-improvement3"
+  },
+  "contributors": [
+    "KochiyaOcean",
+    "Dazzy Ding",
+    "Kagami Seki",
+    "SoraYama"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/myxlg001/poi-plugin-item-improvement3/issues"
+  },
+  "homepage": "https://github.com/myxlg001/poi-plugin-item-improvement3#readme",
+  "dependencies": {
+    "dom-to-image": "^2.6.0",
+    "react-numeric-input": "^2.2.3"
+  },
+  "devDependencies": {
+    "babel-eslint": "^10.0.1",
+    "eslint": "^5.6.1",
+    "eslint-config-airbnb": "^17.1.0",
+    "eslint-config-poi-plugin": "^1.0.0",
+    "eslint-plugin-import": "^2.14.0",
+    "eslint-plugin-jsx-a11y": "^6.1.1",
+    "eslint-plugin-react": "^7.11.1",
+    "poi-util-transpile": "^8.2.2"
+  },
+  "poiPlugin": {
+    "title": "装备改修3",
+    "description": "plugin_description",
+    "icon": "fa/star",
+    "priority": 50,
+    "apiVer": {
+      "6.99.99": "2.3.5",
+      "7.5.9": "4.1.0",
+      "8.0.99": "5.0.6",
+      "8.3.0": "6.0.1"
+    }
+  },
+  "files": [
+    "index.js",
+    "views/**/*.js",
+    "assets/**/*",
+    "data/**/*",
+    "i18n/*.json",
+    "README.md",
+    "lib/**/*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myxlg001/poi-plugin-item-improvement3.git"
+  }
+}

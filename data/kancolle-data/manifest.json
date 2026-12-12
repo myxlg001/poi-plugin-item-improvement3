@@ -1,0 +1,173 @@
+{
+  "packageVersion": "akashi-20261212-120204",
+  "generatedAt": "2026-12-12T12:02:04.361Z",
+  "consumer": "poi-plugin-item-improvement2",
+  "datasets": {
+    "improvement": {
+      "collectionCompletedInRun": true,
+      "detail": "improvement/detail.nedb",
+      "detailRecordCount": 383,
+      "fetches": [
+        {
+          "cachePath": "akashi-list.me/index.html",
+          "contentSha256": "fcb4df0ab4a6c19512e144614b620dedf99ef2052d440d99e27735255adc4378",
+          "status": "fresh",
+          "statusCode": 200,
+          "url": "https://akashi-list.me/",
+          "usedCacheFallback": false,
+          "validatedAt": 1796558776,
+          "validatedInRun": true
+        }
+      ],
+      "list": "improvement/list.json",
+      "listAllCount": 383,
+      "listSchemaVersion": 2,
+      "listViewCount": 8,
+      "routeCount": 423,
+      "schemaVersion": 3,
+      "source": "akashi-list",
+      "sourceGeneratedAt": "2026-12-12T12:02:04.361Z",
+      "sourceIssueCount": 0,
+      "sourceScheduleCount": 831,
+      "sourceUrl": "https://akashi-list.me/",
+      "status": "ok",
+      "generatedAt": "2026-12-12T12:02:04.361Z"
+    },
+    "useitemIcons": {
+      "schemaVersion": 1,
+      "directory": "assets/useitem",
+      "format": "png",
+      "source": "official-useitem-card",
+      "count": 13,
+      "requiredIds": [
+        2,
+        57,
+        70,
+        71,
+        75,
+        77,
+        78,
+        91,
+        92,
+        94,
+        95,
+        100,
+        104
+      ],
+      "availableIds": [
+        2,
+        57,
+        70,
+        71,
+        75,
+        77,
+        78,
+        91,
+        92,
+        94,
+        95,
+        100,
+        104
+      ],
+      "missingIds": []
+    }
+  },
+  "sources": {
+    "akashiList": "https://akashi-list.me/",
+    "officialKanColleAssets": "kcs2/resources"
+  },
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "249a0d504e239667b469c2ef2781eea4dedd59cf43b9fcbb1ab742411e79d924",
+      "bytes": 18387
+    },
+    "LICENSES.md": {
+      "sha256": "40bddfdbcdc4b7812056e82fc5de18184097d2fdb903fab14262ea41e47c7594",
+      "bytes": 412
+    },
+    "README.md": {
+      "sha256": "5a8c3ce00c8e8e7c1222fcc096fc9d224bbea4dd7f854bdd84353f611cb16759",
+      "bytes": 968
+    },
+    "RELEASES.json": {
+      "sha256": "67111947463e178a6be966b291848b0ad708b47fb7b2e7e803dcab4ce575043d",
+      "bytes": 51813
+    },
+    "assets/useitem/100.png": {
+      "sha256": "9256e93113e666ee6d3d88c998be4ef3d6cc45e04bd212f8e791539330786af6",
+      "bytes": 102978
+    },
+    "assets/useitem/104.png": {
+      "sha256": "dce78426d2886ff2bc6c7fe1063e8f289e5ff4958fff4b3cb02998fab9dd6f9d",
+      "bytes": 107939
+    },
+    "assets/useitem/2.png": {
+      "sha256": "dd1e44eb655fda2e5fdbd3f4612947381fbbb4f4c78c6b81730f03c2a3d0d157",
+      "bytes": 153750
+    },
+    "assets/useitem/57.png": {
+      "sha256": "099226b22bc852df46dd3d92817e932df044e8050b6a74874418be152c41ee14",
+      "bytes": 128450
+    },
+    "assets/useitem/70.png": {
+      "sha256": "42e96d8de2b46819ed9b30b852c7214a9852da2aee98546f9a9049cf0a4fb658",
+      "bytes": 148308
+    },
+    "assets/useitem/71.png": {
+      "sha256": "c41454ea8bcda3035446698e50b342bf462f883dc84b7a544abfa0d41aae7f52",
+      "bytes": 151093
+    },
+    "assets/useitem/75.png": {
+      "sha256": "c0da49433e9c46407d121527f042a5b38e4df4750a258cef70f462a2808f9606",
+      "bytes": 149027
+    },
+    "assets/useitem/77.png": {
+      "sha256": "a418202b5fcc903de87c1c25fb466d7625c2e27cc914945345fc91eebb06eba2",
+      "bytes": 145691
+    },
+    "assets/useitem/78.png": {
+      "sha256": "9a2c6c75407084bd060dde4606b34af7bf58f5bbe961b340a79232c5da4fc125",
+      "bytes": 146513
+    },
+    "assets/useitem/91.png": {
+      "sha256": "604f2df087c84fe3bad0031d2f08b76a545e324fd9f1648a7bfb9ca79188c073",
+      "bytes": 151315
+    },
+    "assets/useitem/92.png": {
+      "sha256": "64b8a67b5d7ccd4e884abdb03d90498dce1136747e4796c36eba2b4f9c569c94",
+      "bytes": 150587
+    },
+    "assets/useitem/94.png": {
+      "sha256": "520d8838529a9a4a1a6e6febd40db27cfecfd65dd527cc42730c8f24a20bb375",
+      "bytes": 149007
+    },
+    "assets/useitem/95.png": {
+      "sha256": "0e5e16b66dab58c8a580cf8b244040cc6241926f34701f242300e46583551301",
+      "bytes": 28940
+    },
+    "improvement/detail.nedb": {
+      "sha256": "074171303897e21985eee047f4a7082e87603cf65adeaf28e0026e2ebba6677d",
+      "bytes": 503570
+    },
+    "improvement/list.json": {
+      "sha256": "2a66148627904196adad8222e86bba539075e6da56a5bfadf632252e5eb51f43",
+      "bytes": 217499
+    },
+    "index.d.ts": {
+      "sha256": "2f72bf6830ef82c5e2ac74329ed4571db797069708f1bef1cc3122d28597cd0e",
+      "bytes": 322
+    },
+    "index.js": {
+      "sha256": "b17e9a21a1b6acee502409a2b0d6c9a6bc860cb6adf887e7c6a8eb4da2e89dcc",
+      "bytes": 647
+    },
+    "schemas/improvement-detail.schema.json": {
+      "sha256": "cd7ba87c9cad2dccc8c6043a05d9cdd032985d892656cdd89b52ab6b061388af",
+      "bytes": 3868
+    },
+    "scripts/check-fresh.js": {
+      "sha256": "fea5e7f07c47a05438effbf93e73ba91b0d8c2325d9b28c687042645c0e3e469",
+      "bytes": 882
+    }
+  }
+}
